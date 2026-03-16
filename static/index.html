@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video2Blog — Convert Videos to SEO Blog Posts</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Video2Blog</h1>
+        <p class="subtitle">Convert video presentations &amp; webinars into SEO-optimized blog posts</p>
+    </header>
+
+    <main>
+        <!-- Upload Section -->
+        <section id="upload-section">
+            <div class="upload-area" id="drop-zone">
+                <div class="upload-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                </div>
+                <p class="upload-text">Drag &amp; drop your video here</p>
+                <p class="upload-hint">or click to browse</p>
+                <p class="upload-formats">MP4, WebM, MKV, AVI, MOV — up to 500MB</p>
+                <input type="file" id="file-input" accept=".mp4,.webm,.mkv,.avi,.mov" hidden>
+            </div>
+            <div id="file-info" class="file-info hidden">
+                <span id="file-name"></span>
+                <span id="file-size"></span>
+                <button id="clear-file" class="btn-text">Remove</button>
+            </div>
+            <button id="upload-btn" class="btn-primary" disabled>Convert to Blog Post</button>
+        </section>
+
+        <!-- Progress Section -->
+        <section id="progress-section" class="hidden">
+            <div class="progress-steps">
+                <div class="step" data-step="extracting_audio">
+                    <div class="step-indicator">
+                        <div class="step-circle">1</div>
+                        <div class="step-line"></div>
+                    </div>
+                    <span class="step-label">Extracting Audio</span>
+                </div>
+                <div class="step" data-step="transcribing">
+                    <div class="step-indicator">
+                        <div class="step-circle">2</div>
+                        <div class="step-line"></div>
+                    </div>
+                    <span class="step-label">Transcribing</span>
+                </div>
+                <div class="step" data-step="generating">
+                    <div class="step-indicator">
+                        <div class="step-circle">3</div>
+                    </div>
+                    <span class="step-label">Generating Blog Post</span>
+                </div>
+            </div>
+            <p class="progress-message" id="progress-message">Starting...</p>
+        </section>
+
+        <!-- Error Section -->
+        <section id="error-section" class="hidden">
+            <div class="error-box">
+                <h3>Something went wrong</h3>
+                <p id="error-message"></p>
+                <button id="retry-btn" class="btn-primary">Try Again</button>
+            </div>
+        </section>
+
+        <!-- Result Section -->
+        <section id="result-section" class="hidden">
+            <div class="result-header">
+                <h2 id="blog-title"></h2>
+                <p class="meta-description" id="blog-meta"></p>
+                <div class="tags" id="blog-tags"></div>
+            </div>
+
+            <div class="result-tabs">
+                <button class="tab active" data-tab="preview">Preview</button>
+                <button class="tab" data-tab="markdown">Markdown</button>
+            </div>
+
+            <div class="tab-content" id="tab-preview">
+                <div class="blog-preview" id="blog-content"></div>
+            </div>
+            <div class="tab-content hidden" id="tab-markdown">
+                <pre class="markdown-source" id="blog-markdown"></pre>
+            </div>
+
+            <div class="result-actions">
+                <button id="download-btn" class="btn-primary">Download Markdown</button>
+                <button id="copy-btn" class="btn-secondary">Copy to Clipboard</button>
+                <button id="new-btn" class="btn-secondary">Convert Another Video</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Powered by OpenAI Whisper &amp; Claude</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
